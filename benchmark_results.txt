@@ -1,0 +1,99 @@
+================================================================================
+RAG BENCHMARK SISTEM - FAISS FlatL2 vs HNSW
+================================================================================
+
+[1/4] Inicijalizacija RAG sistema...
+
+-> FlatL2 RAG sistem...
+Loaded existing collection: flat_documents
+FAISS index built with 91 vectors
+
+-> HNSW RAG sistem...
+Ucitano je iz ChromaDB 91 recorda!
+Kreiranje FAISS HNSW indeksa...
+Kreiran FAISS HNSW index sa 91 vektora
+
+✓ RAG sistemi inicijalizovani
+
+[2/4] Ucitavanje dokumenata iz PDF-a: data/kosovska_legenda.pdf
+
+-> FlatL2 RAG vec ima 91 dokumenata
+
+-> HNSW RAG vec ima 91 dokumenata
+
+✓ Dokumenti ucitani
+
+[3/4] Benchmark retrieval performansi (5 iteracije po upitu)...
+
+[Upit 1/5] Ko je bio Knez Lazar?
+Parent IDs za dohvat subsections: ['sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,', 'sub_Default Section_Зиројевић 1989: Олга Зиројевић, Милош Обилић у турским изворима,']
+Parent IDs za dohvat subsections: ['sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,', 'sub_Default Section_Зиројевић 1989: Олга Зиројевић, Милош Обилић у турским изворима,']
+Parent IDs za dohvat subsections: ['sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,', 'sub_Default Section_Зиројевић 1989: Олга Зиројевић, Милош Обилић у турским изворима,']
+Parent IDs za dohvat subsections: ['sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,', 'sub_Default Section_Зиројевић 1989: Олга Зиројевић, Милош Обилић у турским изворима,']
+Parent IDs za dohvat subsections: ['sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,', 'sub_Default Section_Зиројевић 1989: Олга Зиројевић, Милош Обилић у турским изворима,']
+  FlatL2: 11.91ms (±5.54ms)
+  HNSW:   11.06ms (±2.48ms)
+  Speedup: 1.08x (HNSW brzi)
+
+[Upit 2/5] Sta se desilo na Kosovu?
+Parent IDs za dohvat subsections: ['sub_Default Section_Ивић 1993: Милка Ивић, Запис о Косовском боју, у: Списи о Косову, прир.', 'sub_Default Section_Ковачевић 1888: Љубомир Ковачевић, Вук Бранковић, Београд. Константин Филозоф 1989: Константин Филозоф, Повест о словима']
+Parent IDs za dohvat subsections: ['sub_Default Section_Ивић 1993: Милка Ивић, Запис о Косовском боју, у: Списи о Косову, прир.', 'sub_Default Section_Ковачевић 1888: Љубомир Ковачевић, Вук Бранковић, Београд. Константин Филозоф 1989: Константин Филозоф, Повест о словима']
+Parent IDs za dohvat subsections: ['sub_Default Section_Ивић 1993: Милка Ивић, Запис о Косовском боју, у: Списи о Косову, прир.', 'sub_Default Section_Ковачевић 1888: Љубомир Ковачевић, Вук Бранковић, Београд. Константин Филозоф 1989: Константин Филозоф, Повест о словима']
+Parent IDs za dohvat subsections: ['sub_Default Section_Ивић 1993: Милка Ивић, Запис о Косовском боју, у: Списи о Косову, прир.', 'sub_Default Section_Ковачевић 1888: Љубомир Ковачевић, Вук Бранковић, Београд. Константин Филозоф 1989: Константин Филозоф, Повест о словима']
+Parent IDs za dohvat subsections: ['sub_Default Section_Ивић 1993: Милка Ивић, Запис о Косовском боју, у: Списи о Косову, прир.', 'sub_Default Section_Ковачевић 1888: Љубомир Ковачевић, Вук Бранковић, Београд. Константин Филозоф 1989: Константин Филозоф, Повест о словима']
+  FlatL2: 9.39ms (±0.22ms)
+  HNSW:   9.75ms (±0.60ms)
+  Speedup: 0.96x (FlatL2 brzi)
+
+[Upit 3/5] Ko je Milos Obilic?
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Недић 1973: Владан Недић, Марко Утвић, певач Вука Караџића, Пре-']
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Недић 1973: Владан Недић, Марко Утвић, певач Вука Караџића, Пре-']
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Недић 1973: Владан Недић, Марко Утвић, певач Вука Караџића, Пре-']
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Недић 1973: Владан Недић, Марко Утвић, певач Вука Караџића, Пре-']
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Недић 1973: Владан Недић, Марко Утвић, певач Вука Караџића, Пре-']
+  FlatL2: 9.00ms (±0.41ms)
+  HNSW:   9.93ms (±0.26ms)
+  Speedup: 0.91x (FlatL2 brzi)
+
+[Upit 4/5] Kako je zavrsila bitka?
+Parent IDs za dohvat subsections: ['sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-', 'sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,']
+Parent IDs za dohvat subsections: ['sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-', 'sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,']
+Parent IDs za dohvat subsections: ['sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-', 'sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,']
+Parent IDs za dohvat subsections: ['sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-', 'sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,']
+Parent IDs za dohvat subsections: ['sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-', 'sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,']
+  FlatL2: 9.47ms (±0.12ms)
+  HNSW:   10.66ms (±1.02ms)
+  Speedup: 0.89x (FlatL2 brzi)
+
+[Upit 5/5] Ko su bili glavni junaci?
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-']
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-']
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-']
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-']
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Башагић 1924: Сафет-бег Башагић, Најстарија турска вијест о Косовс-']
+  FlatL2: 11.18ms (±0.76ms)
+  HNSW:   11.29ms (±0.38ms)
+  Speedup: 0.99x (FlatL2 brzi)
+
+✓ Retrieval benchmark zavrsen
+
+[4/4] Benchmark RAG pipeline sa LLM generacijom...
+
+[Upit 1/5] Ko je bio Knez Lazar?
+  -> FlatL2 RAG pipeline...
+  -> HNSW RAG pipeline...
+Parent IDs za dohvat subsections: ['sub_Default Section_Вукановић 2001: Татомир Вукановић, Енциклопедија народног живота,', 'sub_Default Section_Зиројевић 1989: Олга Зиројевић, Милош Обилић у турским изворима,']
+  FlatL2: 0.70s (ukupno)
+  HNSW:   1.37s (ukupno)
+
+[Upit 2/5] Sta se desilo na Kosovu?
+  -> FlatL2 RAG pipeline...
+  -> HNSW RAG pipeline...
+Parent IDs za dohvat subsections: ['sub_Default Section_Ивић 1993: Милка Ивић, Запис о Косовском боју, у: Списи о Косову, прир.', 'sub_Default Section_Ковачевић 1888: Љубомир Ковачевић, Вук Бранковић, Београд. Константин Филозоф 1989: Константин Филозоф, Повест о словима']
+  FlatL2: 0.74s (ukupno)
+  HNSW:   0.80s (ukupno)
+
+[Upit 3/5] Ko je Milos Obilic?
+  -> FlatL2 RAG pipeline...
+  -> HNSW RAG pipeline...
+Parent IDs za dohvat subsections: ['sub_Default Section_Default Subsection', 'sub_Default Section_Недић 1973: Владан Недић, Марко Утвић, певач Вука Караџића, Пре-']
